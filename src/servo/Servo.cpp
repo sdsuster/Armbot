@@ -1,13 +1,16 @@
 #include "Servo.h"
 
 Servo::Servo(Adafruit_PWMServoDriver* pwm, uint8_t pin, uint8_t minAngle, uint8_t maxAngle)
-: _pwm(pwm), _pin(pin), _minAngle(minAngle), _maxAngle(maxAngle){}
+: _pwm(pwm), _pin(pin), _minAngle(minAngle), _maxAngle(maxAngle), IObserver(){}
 
-Servo::Servo(Adafruit_PWMServoDriver* pwm, uint8_t pin): _pwm(pwm), _pin(pin){
+Servo::Servo(Adafruit_PWMServoDriver* pwm, uint8_t pin): _pwm(pwm), _pin(pin), IObserver(){
 }
 
 Servo::~Servo()
 {
+}
+void Servo::update(){
+    Serial.println(_pin);
 }
 
 int mapToPWM(int angle) {

@@ -1,7 +1,10 @@
+#include <BasicLinearAlgebra.h>
+#include <ElementStorage.h>
+
 #include <Wire.h>
 #include <Adafruit_PWMServoDriver.h>
+#include "src/Observer.h"
 #include "src/servo/Servo.h"
-
 #define SERVO_0 0
 #define SERVO_1 3
 #define SERVO_2 4
@@ -23,19 +26,23 @@ Servo servo6 = Servo(&pwmDriver, SERVO_5);
 void setup()
 {
   Serial.begin(9600);
+  Publisher::notify();
   Serial.println("6 channel Servo test!");
-  pwmDriver.begin();
-  pwmDriver.setOscillatorFrequency(27000000);
-  pwmDriver.setPWMFreq(SERVO_FREQ);  // Analog servos run at ~50 Hz updates
-  delay(2000);
+  // pwmDriver.begin();
+  // pwmDriver.setOscillatorFrequency(27000000);
+  // pwmDriver.setPWMFreq(SERVO_FREQ);  // Analog servos run at ~50 Hz updates
+  // delay(2000);
+  
 }
 
 void loop()
-{     
-  servo4.setAngle(90);
-  servo5.setAngle(90);
-  servo6.setAngle(90);
-  delay(2000);
+{
+  Publisher::notify();
+  delay(1000);
+  // servo4.setAngle(90);
+  // servo5.setAngle(90);
+  // servo6.setAngle(90);
+  // delay(2000);
 }
 
 /**
