@@ -1,6 +1,6 @@
 #include "Joint.h"
 
-Joint::Joint(/* args */)
+Joint::Joint(JOINT_TYPE JOINTTYPE): _JOINTTYPE(JOINTTYPE)
 {
 }
 
